@@ -21,13 +21,6 @@ h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
 .mark { font-weight: 800; margin-left: 0.5rem; }
 .mark.g { color: #16a34a; }
 .mark.r { color: #dc2626; }
-.test-row { display: flex; gap: 0.6rem; align-items: stretch; margin: 0.75rem 0; }
-.test-row .env-btn { flex: 1; margin: 0; }
-.markbtn { width: 3.6rem; border-radius: 8px; font-size: 1.3rem; font-weight: 800; cursor: pointer; background: #fff; }
-.markbtn.g { border: 2px solid #16a34a; color: #16a34a; }
-.markbtn.r { border: 2px solid #dc2626; color: #dc2626; }
-.markbtn.g.on { background: #16a34a; color: #fff; }
-.markbtn.r.on { background: #dc2626; color: #fff; }
 .bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
 .bar button, .bar a { padding: 0.6rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
 #score { font-weight: 700; margin: 0.75rem 0; }
@@ -54,9 +47,7 @@ function setMark(i, v) {
 }
 function home() {
   quizEl.style.display = 'none'; homeEl.style.display = '';
-  homeEl.innerHTML = TESTS.map((t, i) => '<div class="test-row"><button class="env-btn" onclick="start(' + i + ')">Test ' + (i + 1) + ' (' + t.length + ' questions)</button>'
-    + '<button class="markbtn g' + (marks[i] === 'g' ? ' on' : '') + '" onclick="setMark(' + i + ',\'g\')">&#10003;</button>'
-    + '<button class="markbtn r' + (marks[i] === 'r' ? ' on' : '') + '" onclick="setMark(' + i + ',\'r\')">&#10007;</button></div>').join('') + '<a class="env-btn" href="exam15.html">Exam 15 — Drag and Drop</a>';
+  homeEl.innerHTML = TESTS.map((t, i) => '<button class="env-btn" onclick="start(' + i + ')">Test ' + (i + 1) + ' (' + t.length + ' questions)</button>').join('') + '<a class="env-btn" href="exam15.html">Exam 15 — Drag and Drop</a>';
 }
 function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function start(i) {
