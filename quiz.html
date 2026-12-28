@@ -38,11 +38,6 @@ h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
 const TESTS = JSON.parse(document.getElementById('test-data').textContent);
 let cur = null, state = [], pos = 0, done = false;
 const homeEl = document.getElementById('home'), quizEl = document.getElementById('quiz');
-function setMark(i, v) {
-  if (marks[i] === v) { delete marks[i]; } else { marks[i] = v; }
-  try { localStorage.setItem('mtn-test-marks', JSON.stringify(marks)); } catch (e) {}
-  home();
-}
 function home() {
   quizEl.style.display = 'none'; homeEl.style.display = '';
   homeEl.innerHTML = TESTS.map((t, i) => '<button class="env-btn" onclick="start(' + i + ')">Test ' + (i + 1) + ' (' + t.length + ' questions)</button>').join('') + '<a class="env-btn" href="exam15.html">Exam 15 — Drag and Drop</a>';
