@@ -38,8 +38,6 @@ h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
 const TESTS = JSON.parse(document.getElementById('test-data').textContent);
 let cur = null, state = [], pos = 0, done = false;
 const homeEl = document.getElementById('home'), quizEl = document.getElementById('quiz');
-let marks = {};
-try { marks = JSON.parse(localStorage.getItem('mtn-test-marks') || '{}'); } catch (e) { marks = {}; }
 function setMark(i, v) {
   if (marks[i] === v) { delete marks[i]; } else { marks[i] = v; }
   try { localStorage.setItem('mtn-test-marks', JSON.stringify(marks)); } catch (e) {}
