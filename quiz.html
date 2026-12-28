@@ -24,6 +24,13 @@ h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
 .bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
 .bar button, .bar a { padding: 0.6rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
 #score { font-weight: 700; margin: 0.75rem 0; }
+.trow { display: flex; gap: 8px; align-items: stretch; margin: 0.75rem 0; }
+.trow .env-btn { flex: 1; margin: 0; }
+.markbtn { width: 52px; min-width: 52px; border: 2px solid; border-radius: 8px; background: #fff; font-size: 1.25rem; font-weight: 800; cursor: pointer; padding: 0; }
+.markbtn.g { color: #15803d; border-color: #15803d; }
+.markbtn.r { color: #b91c1c; border-color: #b91c1c; }
+.markbtn.g.on { background: #15803d; color: #fff; }
+.markbtn.r.on { background: #b91c1c; color: #fff; }
 </style>
 </head>
 <body>
@@ -38,9 +45,21 @@ h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
 const TESTS = JSON.parse(document.getElementById('test-data').textContent);
 let cur = null, state = [], pos = 0, done = false;
 const homeEl = document.getElementById('home'), quizEl = document.getElementById('quiz');
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem('mtn-pam-marks') || '{}') || {}; } catch (e) { marks = {}; }
+function setMark(k, c) {
+  if (marks[k] === c) delete marks[k]; else marks[k] = c;
+  try { localStorage.setItem('mtn-pam-marks', JSON.stringify(marks)); } catch (e) {}
+  home();
+}
+function markBtns(k) {
+  return '<button class="markbtn g' + (marks[k] === 'g' ? ' on' : '') + '" onclick="setMark(\'' + k + '\',\'g\')" aria-label="Mark done">&#10003;</button>'
+    + '<button class="markbtn r' + (marks[k] === 'r' ? ' on' : '') + '" onclick="setMark(\'' + k + '\',\'r\')" aria-label="Mark missed">&#10007;</button>';
+}
 function home() {
   quizEl.style.display = 'none'; homeEl.style.display = '';
-  homeEl.innerHTML = TESTS.map((t, i) => '<button class="env-btn" onclick="start(' + i + ')">Test ' + (i + 1) + ' (' + t.length + ' questions)</button>').join('') + '<a class="env-btn" href="exam15.html">Exam 15 — Drag and Drop</a>';
+  homeEl.innerHTML = TESTS.map((t, i) => '<div class="trow"><button class="env-btn" onclick="start(' + i + ')">Test ' + (i + 1) + ' (' + t.length + ' questions)</button>' + markBtns(String(i)) + '</div>').join('')
+    + '<div class="trow"><a class="env-btn" href="exam15.html">Exam 15 — Drag and Drop</a>' + markBtns('exam15') + '</div>';
 }
 function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function start(i) {
