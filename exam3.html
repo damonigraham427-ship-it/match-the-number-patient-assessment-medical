@@ -38,12 +38,13 @@ button.act:disabled { opacity: 0.4; cursor: default; }
 <body>
 <main>
 <h1>Exam 4 — Whole-Grid Drag and Drop</h1>
-<p class="intro">Medical 00, Patient Assessment Baseline. Every question shows the whole 20-line grid. Only the asked lines can be filled; every other place is locked. The bank holds the 20 section values. Drag a chip into place, or tap a chip and then tap a place. Tap a placed chip to send it back to the bank.</p>
+<p class="intro">Medical 00, Patient Assessment Baseline. Every question shows the whole 20-line grid. Only the asked lines can be filled; every other place is locked. The bank holds the 20 section values. Drag a chip into place, or tap a chip and then tap a place. Tap a placed chip to send it back to the bank. Answer key fills in the correct values.</p>
 <div class="actions">
 <button class="act" id="prev">Previous</button>
 <span class="score" id="qnum"></span>
 <button class="act" id="next">Next</button>
 <button class="act primary" id="check">Check</button>
+<button class="act" id="key">Answer key</button>
 <button class="act" id="reset">Reset question</button>
 <span class="score" id="score"></span>
 </div>
@@ -58,7 +59,7 @@ button.act:disabled { opacity: 0.4; cursor: default; }
 <script>
 "use strict";
 var STEPS = [["PPE", "0:58.00", "6.54"], ["Scene safe", "0:59.50", "6.54"], ["Nature of illness", "1:07.10", "5.44"], ["Number of patients", "1:04.00", "5.54"], ["Request additional EMS", "1:10.00", "6.01"], ["Consider spinal stabilization", "1:13.50", "5.71"], ["General impression", "1:16.50", "7.31"], ["Responsiveness, AVPU", "1:21.80", "24.72"], ["Chief complaint", "1:44.50", "9.51"], ["Airway and breathing", "1:52.00", "33.23"], ["Circulation", "2:23.20", "23.82"], ["Priority and transport decision", "2:45.00", "9.74"], ["OPQRST", "2:52.70", "56.02"], ["SAMPLE", "3:46.70", "38.34"], ["Secondary assessment", "4:31.60", "40.41"], ["Vital signs", "5:10.70", "168.00"], ["Field impression", "4:23.00", "10.64"], ["Interventions", "7:56.70", "57.32"], ["Reassessment", "8:52.70", "8.84"], ["Verbal report", "8:59.50", "41.51"]];
-var QUESTIONS = [{"kind":"step","lines":[0,1,2],"text":"Asked by line number. Drag and drop the section values for lines 1, 2, 3, in order."},{"kind":"step","lines":[3,4,5],"text":"Asked by line number. Drag and drop the section values for lines 4, 5, 6, in order."},{"kind":"step","lines":[9,10,11],"text":"Asked by line number. Drag and drop the section values for lines 10, 11, 12, in order."},{"kind":"step","lines":[12,13,14],"text":"Asked by line number. Drag and drop the section values for lines 13, 14, 15, in order."},{"kind":"step","lines":[17,18,19],"text":"Asked by line number. Drag and drop the section values for lines 18, 19, 20, in order."},{"kind":"step","lines":[1,2,3,4],"text":"Asked by line number. Drag and drop the section values for lines 2, 3, 4, 5, in order."},{"kind":"step","lines":[10,11,12,13],"text":"Asked by line number. Drag and drop the section values for lines 11, 12, 13, 14, in order."},{"kind":"step","lines":[14,15,16,17],"text":"Asked by line number. Drag and drop the section values for lines 15, 16, 17, 18, in order."},{"kind":"step","lines":[7,8,9,10,11],"text":"Asked by line number. Drag and drop the section values for lines 8, 9, 10, 11, 12, in order."},{"kind":"step","lines":[11,12,13,14,15],"text":"Asked by line number. Drag and drop the section values for lines 12, 13, 14, 15, 16, in order."},{"kind":"step","lines":[2,7,10],"text":"Drag and drop the section values for lines 3, 8, 11. The other lines are unfillable placeholders."},{"kind":"step","lines":[1,8,16],"text":"Drag and drop the section values for lines 2, 9, 17. The other lines are unfillable placeholders."},{"kind":"step","lines":[4,11,19],"text":"Drag and drop the section values for lines 5, 12, 20. The other lines are unfillable placeholders."},{"kind":"step","lines":[0,3,8,15],"text":"Drag and drop the section values for lines 1, 4, 9, 16. The other lines are unfillable placeholders."},{"kind":"step","lines":[2,5,10,18],"text":"Drag and drop the section values for lines 3, 6, 11, 19. The other lines are unfillable placeholders."},{"kind":"step","lines":[5,9,14,16],"text":"Drag and drop the section values for lines 6, 10, 15, 17. The other lines are unfillable placeholders."},{"kind":"step","lines":[1,5,9,13,18],"text":"Drag and drop the section values for lines 2, 6, 10, 14, 19. The other lines are unfillable placeholders."},{"kind":"step","lines":[3,7,11,15,18],"text":"Drag and drop the section values for lines 4, 8, 12, 16, 19. The other lines are unfillable placeholders."}];
+var QUESTIONS = [{"kind":"step","lines":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"text":"Drag and drop the section values for all 20 lines, in order."}];
 var bank = document.getElementById('bank');
 var rowsEl = document.getElementById('rows');
 var scoreEl = document.getElementById('score');
@@ -180,6 +181,15 @@ document.getElementById('check').addEventListener('click', function(){
     if (ok) right++;
   });
   scoreEl.textContent = right + ' / ' + q.lines.length + ' on this question';
+});
+document.getElementById('key').addEventListener('click', function(){
+  document.querySelectorAll('.slot').forEach(function(slot){
+    var line = Number(slot.dataset.line);
+    var chip = document.querySelector('.chip[data-kind="step"][data-idx="'+line+'"]');
+    if (chip) placeChip(slot, chip);
+    slot.classList.add('right'); slot.classList.remove('wrong');
+  });
+  scoreEl.textContent = 'Answer key shown';
 });
 document.getElementById('reset').addEventListener('click', function(){ saved[current] = {}; build(); });
 document.getElementById('prev').addEventListener('click', function(){ if (current>0){ saveState(); current--; build(); } });
