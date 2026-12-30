@@ -30,15 +30,24 @@ h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
 .markbtn.g { color: #15803d; border-color: #15803d; }
 .markbtn.r { color: #b91c1c; border-color: #b91c1c; }
 .markbtn.g.on { background: #15803d; color: #fff; }
+.ptabs { display: flex; gap: 0.35rem; margin: 0 0 0.75rem; }
+.ptab { font-size: 0.6rem; padding: 0.25rem 0.55rem; border: 1.5px solid #1e3a8a; border-radius: 6px; background: #fff; color: #1e3a8a; font-weight: 700; cursor: pointer; }
+.ptab[aria-selected="true"] { background: #1e3a8a; color: #fff; }
 .markbtn.r.on { background: #b91c1c; color: #fff; }
 </style>
 </head>
 <body>
 <main>
+<div class="ptabs" role="tablist" aria-label="Pages"><button class="ptab" id="ptab1" role="tab" aria-selected="true" onclick="showPg(1)">Page 1</button><button class="ptab" id="ptab2" role="tab" aria-selected="false" onclick="showPg(2)">Page 2</button></div>
+<div id="page1">
 <h1>Step Number Tests</h1>
 <div id="home"></div>
 <div id="quiz" style="display:none"></div>
 <div class="bar"><a href="index.html">Back to Patient Assessment – Medical</a></div>
+</div>
+<div id="page2" style="display:none">
+<h1>Page 2</h1>
+</div>
 </main>
 <script id="test-data" type="application/json">[[{"prompt":"Which of these is number 1?","options":["PPE","Number of patients","Interventions","General impression"],"answer":0},{"prompt":"Which of these is number 2?","options":["Request additional EMS","Scene safe","Reassessment","Responsiveness, AVPU"],"answer":1},{"prompt":"Which of these is number 3?","options":["Consider spinal stabilization","Verbal report","Nature of illness","Chief complaint"],"answer":2},{"prompt":"Which of these is number 4?","options":["General impression","PPE","Airway and breathing","Number of patients"],"answer":3},{"prompt":"Which of these is number 5?","options":["Request additional EMS","Responsiveness, AVPU","Scene safe","Circulation"],"answer":0},{"prompt":"Which of these is number 6?","options":["Chief complaint","Consider spinal stabilization","Nature of illness","Priority and transport decision"],"answer":1},{"prompt":"Which of these is number 7?","options":["Airway and breathing","Number of patients","General impression","OPQRST"],"answer":2}],[{"prompt":"Which of these is number 8?","options":["Circulation","Request additional EMS","SAMPLE","Responsiveness, AVPU"],"answer":3},{"prompt":"Which of these is number 9?","options":["Chief complaint","Priority and transport decision","Consider spinal stabilization","Secondary assessment"],"answer":0},{"prompt":"Which of these is number 10?","options":["OPQRST","Airway and breathing","General impression","Vital signs"],"answer":1},{"prompt":"Which of these is number 11?","options":["SAMPLE","Responsiveness, AVPU","Circulation","Field impression"],"answer":2},{"prompt":"Which of these is number 12?","options":["Secondary assessment","Chief complaint","Interventions","Priority and transport decision"],"answer":3},{"prompt":"Which of these is number 13?","options":["OPQRST","Vital signs","Airway and breathing","Reassessment"],"answer":0},{"prompt":"Which of these is number 14?","options":["Field impression","SAMPLE","Circulation","Verbal report"],"answer":1}],[{"prompt":"Which of these is number 15?","options":["Interventions","Priority and transport decision","Secondary assessment","PPE"],"answer":2},{"prompt":"Which of these is number 16?","options":["Reassessment","OPQRST","Scene safe","Vital signs"],"answer":3},{"prompt":"Which of these is number 17?","options":["Field impression","Verbal report","SAMPLE","Nature of illness"],"answer":0},{"prompt":"Which of these is number 18?","options":["PPE","Interventions","Secondary assessment","Number of patients"],"answer":1},{"prompt":"Which of these is number 19?","options":["Scene safe","Vital signs","Reassessment","Request additional EMS"],"answer":2},{"prompt":"Which of these is number 20?","options":["Nature of illness","Field impression","Consider spinal stabilization","Verbal report"],"answer":3}],[{"prompt":"Which of these is number 1?","options":["PPE","Number of patients","Interventions","General impression"],"answer":0},{"prompt":"Which of these is number 2?","options":["Request additional EMS","Scene safe","Reassessment","Responsiveness, AVPU"],"answer":1},{"prompt":"Which of these is number 3?","options":["Consider spinal stabilization","Verbal report","Nature of illness","Chief complaint"],"answer":2},{"prompt":"Which of these is number 4?","options":["General impression","PPE","Airway and breathing","Number of patients"],"answer":3},{"prompt":"Which of these is number 5?","options":["Request additional EMS","Responsiveness, AVPU","Scene safe","Circulation"],"answer":0},{"prompt":"Which of these is number 6?","options":["Chief complaint","Consider spinal stabilization","Nature of illness","Priority and transport decision"],"answer":1},{"prompt":"Which of these is number 7?","options":["Airway and breathing","Number of patients","General impression","OPQRST"],"answer":2},{"prompt":"Which of these is number 8?","options":["Circulation","Request additional EMS","SAMPLE","Responsiveness, AVPU"],"answer":3},{"prompt":"Which of these is number 9?","options":["Chief complaint","Priority and transport decision","Consider spinal stabilization","Secondary assessment"],"answer":0},{"prompt":"Which of these is number 10?","options":["OPQRST","Airway and breathing","General impression","Vital signs"],"answer":1},{"prompt":"Which of these is number 11?","options":["SAMPLE","Responsiveness, AVPU","Circulation","Field impression"],"answer":2},{"prompt":"Which of these is number 12?","options":["Secondary assessment","Chief complaint","Interventions","Priority and transport decision"],"answer":3},{"prompt":"Which of these is number 13?","options":["OPQRST","Vital signs","Airway and breathing","Reassessment"],"answer":0},{"prompt":"Which of these is number 14?","options":["Field impression","SAMPLE","Circulation","Verbal report"],"answer":1},{"prompt":"Which of these is number 15?","options":["Interventions","Priority and transport decision","Secondary assessment","PPE"],"answer":2},{"prompt":"Which of these is number 16?","options":["Reassessment","OPQRST","Scene safe","Vital signs"],"answer":3},{"prompt":"Which of these is number 17?","options":["Field impression","Verbal report","SAMPLE","Nature of illness"],"answer":0},{"prompt":"Which of these is number 18?","options":["PPE","Interventions","Secondary assessment","Number of patients"],"answer":1},{"prompt":"Which of these is number 19?","options":["Scene safe","Vital signs","Reassessment","Request additional EMS"],"answer":2},{"prompt":"Which of these is number 20?","options":["Nature of illness","Field impression","Consider spinal stabilization","Verbal report"],"answer":3}]]</script>
 <script>
@@ -114,6 +123,12 @@ function next() { if (pos < state.length - 1) { pos++; render(); } }
 function prev() { if (pos > 0) { pos--; render(); } }
 function finish() { done = true; render(); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function showPg(n) {
+  document.getElementById('page1').style.display = n === 1 ? '' : 'none';
+  document.getElementById('page2').style.display = n === 2 ? '' : 'none';
+  document.getElementById('ptab1').setAttribute('aria-selected', n === 1 ? 'true' : 'false');
+  document.getElementById('ptab2').setAttribute('aria-selected', n === 2 ? 'true' : 'false');
+}
 home();
 </script>
 </body>
