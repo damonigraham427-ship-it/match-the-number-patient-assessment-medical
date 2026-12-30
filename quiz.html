@@ -70,7 +70,7 @@ function home() {
   quizEl.style.display = 'none'; homeEl.style.display = '';
   homeEl.innerHTML = TESTS.map((t, i) => '<div class="trow"><button class="env-btn" onclick="start(' + i + ')">' + tlabel(i) + ' (' + t.length + ' questions)</button>' + markBtns(String(i)) + '</div>').join('')
     + '<div class="trow"><a class="env-btn" href="exam3.html">Drag and Drop 1-20</a>' + markBtns('exam3') + '</div>'
-    + '<div class="trow"><a class="env-btn" href="exam15.html">Exam 15 — Drag and Drop</a>' + markBtns('exam15') + '</div>';
+    + '<div class="trow"><a class="env-btn" href="exam15.html">Drag and Drop 1-48</a>' + markBtns('exam15') + '</div>';
 }
 function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function start(i) {
