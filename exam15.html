@@ -33,7 +33,6 @@ button.act.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 <main>
 <h1>Drag and Drop 1-48</h1>
 <p class="intro">Patient Assessment – Medical. Put the 48 steps in order. Drag a chip into place, or tap a chip and then tap a place. Tap a placed chip to send it back to the bank.</p>
-<p class="intro">Steps inside these number groups can go in any order inside their group: 11-13, 15-17, 20-26, 28-32, 34-41, 42-44.</p>
 <div class="actions">
 <button class="act primary" id="check">Check</button>
 <button class="act" id="reset">Reset and shuffle</button>
@@ -114,15 +113,13 @@ function build(){
   });
 }
 document.getElementById('check').addEventListener('click', function(){
-  var RANGES = [[11,13],[15,17],[20,26],[28,32],[34,41],[42,44]];
-  function inSameRange(a, b){ for (var r = 0; r < RANGES.length; r++) { if (a >= RANGES[r][0] && a <= RANGES[r][1] && b >= RANGES[r][0] && b <= RANGES[r][1]) return true; } return false; }
   var right = 0;
   document.querySelectorAll('.slot').forEach(function(slot){
     var chip = slot.querySelector('.chip');
     var ok = false;
     if (chip) {
       var cpos = Number(chip.dataset.idx) + 1, spos = Number(slot.dataset.key) + 1;
-      ok = (cpos === spos) || inSameRange(cpos, spos);
+      ok = (cpos === spos);
     }
     slot.classList.toggle('right', !!ok);
     slot.classList.toggle('wrong', !ok);
