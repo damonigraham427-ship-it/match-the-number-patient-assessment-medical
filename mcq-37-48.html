@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam 37-48 — Patient Assessment – Medical</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+h1 { font-size: 1.4rem; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
+.q { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem 1.1rem; margin: 0.9rem 0; }
+.q p.stem { font-weight: 700; margin: 0 0 0.4rem; }
+.opt { display: block; width: 100%; text-align: left; padding: 0.65rem 0.9rem; margin: 0.45rem 0; border: 2px solid #94a3b8; border-radius: 8px; background: #fff; color: #0f172a; font-size: 1rem; cursor: pointer; }
+.opt:disabled { cursor: default; opacity: 1; }
+.opt.correct { border-color: #16a34a; background: #dcfce7; }
+.opt.wrong { border-color: #dc2626; background: #fee2e2; }
+.mark { font-weight: 800; margin-left: 0.5rem; }
+.mark.g { color: #16a34a; }
+.mark.r { color: #dc2626; }
+.bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
+.bar button, .bar a { padding: 0.6rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+#score { font-weight: 700; margin: 0.75rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Exam 37-48</h1>
+<div id="quiz"></div>
+</main>
+<script id="test-data" type="application/json">[{"prompt": "Which of these is number 37?", "options": ["States field impression of patient", "Demonstrates how and when to reassess the patient to determine changes in condition", "Reproductive", "Musculoskeletal"], "answer": 2}, {"prompt": "Which of these is number 38?", "options": ["Pulmonary", "Pulse", "Psychological/Social", "Blood pressure"], "answer": 0}, {"prompt": "Which of these is number 39?", "options": ["GI/GU", "Musculoskeletal", "Blood pressure", "Interventions (verbalizes proper interventions/treatment)"], "answer": 1}, {"prompt": "Which of these is number 40?", "options": ["GI/GU", "Pulse", "Respiratory rate and quality", "Reproductive"], "answer": 0}, {"prompt": "Which of these is number 41?", "options": ["Respiratory rate and quality", "GI/GU", "Psychological/Social", "Provides accurate verbal report to arriving EMS unit"], "answer": 2}, {"prompt": "Which of these is number 42?", "options": ["Pulse", "Blood pressure", "Musculoskeletal", "Interventions (verbalizes proper interventions/treatment)"], "answer": 1}, {"prompt": "Which of these is number 43?", "options": ["States field impression of patient", "Demonstrates how and when to reassess the patient to determine changes in condition", "Respiratory rate and quality", "Pulse"], "answer": 3}, {"prompt": "Which of these is number 44?", "options": ["Psychological/Social", "Blood pressure", "Respiratory rate and quality", "States field impression of patient"], "answer": 2}, {"prompt": "Which of these is number 45?", "options": ["States field impression of patient", "Pulmonary", "GI/GU", "Demonstrates how and when to reassess the patient to determine changes in condition"], "answer": 0}, {"prompt": "Which of these is number 46?", "options": ["Demonstrates how and when to reassess the patient to determine changes in condition", "GI/GU", "Respiratory rate and quality", "Interventions (verbalizes proper interventions/treatment)"], "answer": 3}, {"prompt": "Which of these is number 47?", "options": ["Demonstrates how and when to reassess the patient to determine changes in condition", "States field impression of patient", "Pulmonary", "Psychological/Social"], "answer": 0}, {"prompt": "Which of these is number 48?", "options": ["Provides accurate verbal report to arriving EMS unit", "Reproductive", "Respiratory rate and quality", "Psychological/Social"], "answer": 0}]</script>
+<script>
+const TEST = JSON.parse(document.getElementById('test-data').textContent);
+const TITLE = 'Exam 37-48';
+let state = [], pos = 0, done = false;
+const quizEl = document.getElementById('quiz');
+function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function start() { pos = 0; done = false; state = TEST.map(q => ({ q: q, picked: -1 })); render(); }
+function reshuffle() {
+  const qs = shuffleArr(state.map(s => s.q).slice());
+  state = qs.map(q => {
+    const order = shuffleArr([0, 1, 2, 3]);
+    return { q: { prompt: q.prompt, options: order.map(j => q.options[j]), answer: order.indexOf(q.answer) }, picked: -1 };
+  });
+  pos = 0; done = false; render();
+}
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function render() {
+  let answered = 0, correct = 0;
+  state.forEach(s => { if (s.picked >= 0) { answered++; if (s.picked === s.q.answer) correct++; } });
+  if (done) {
+    quizEl.innerHTML = '<h2>' + TITLE + '</h2>'
+      + '<p id="score">Score: ' + correct + '/' + state.length + ' &middot; Answered: ' + answered + '/' + state.length + '</p>'
+      + '<div class="bar"><button onclick="reshuffle()">Shuffle</button><button onclick="start()">Retake</button><a href="quiz.html#page2">Back to Page 2</a></div>';
+    return;
+  }
+  const s = state[pos];
+  let h = '<h2>' + TITLE + ' &middot; Question ' + (pos + 1) + ' of ' + state.length + '</h2>';
+  h += '<div class="q"><p class="stem">' + esc(s.q.prompt) + '</p>';
+  s.q.options.forEach((o, oi) => {
+    let cls = 'opt', mark = '';
+    if (s.picked >= 0) {
+      if (oi === s.q.answer) { cls += ' correct'; mark = '<span class="mark g">&#10003;</span>'; }
+      else if (oi === s.picked) { cls += ' wrong'; mark = '<span class="mark r">&#10007;</span>'; }
+    }
+    h += '<button class="' + cls + '" ' + (s.picked >= 0 ? 'disabled' : 'onclick="pick(' + oi + ')"') + '>' + 'ABCD'[oi] + ') ' + esc(o) + mark + '</button>';
+  });
+  h += '</div>';
+  h += '<p id="score">Answered: ' + answered + '/' + state.length + '</p>';
+  h += '<div class="bar">';
+  if (pos > 0) h += '<button onclick="prev()">Previous</button>';
+  if (pos < state.length - 1) h += '<button onclick="next()">Next</button>';
+  else h += '<button onclick="finish()">See score</button>';
+  h += '<button onclick="reshuffle()">Shuffle</button><button onclick="start()">Retake</button><a href="quiz.html#page2">Back to Page 2</a></div>';
+  quizEl.innerHTML = h;
+}
+function pick(oi) { state[pos].picked = oi; render(); }
+function next() { if (pos < state.length - 1) { pos++; render(); } }
+function prev() { if (pos > 0) { pos--; render(); } }
+function finish() { done = true; render(); }
+start();
+</script>
+</body>
+</html>

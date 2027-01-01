@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag and Drop 37-48</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+main { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+h1 { font-size: 1.35rem; margin: 0.5rem 0; }
+p.intro { color: #475569; margin: 0.25rem 0 1rem; }
+a.back { color: #1d4ed8; }
+.bank { display: flex; flex-wrap: wrap; gap: 0.45rem; background: #fff; border: 2px solid #111827; border-radius: 8px; padding: 0.8rem; margin-bottom: 1.25rem; min-height: 3rem; }
+.chip { padding: 0.45rem 0.7rem; border: 2px solid #64748b; border-radius: 999px; background: #eef2ff; font-weight: 600; cursor: grab; user-select: none; touch-action: none; }
+.chip.selected { border-color: #1d4ed8; background: #bfdbfe; color: #0f172a; }
+.chip.placed { cursor: pointer; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #cbd5e1; padding: 0.4rem; }
+th { text-align: left; background: #f1f5f9; }
+td.num { width: 2rem; text-align: center; font-weight: 700; color: #475569; }
+.slot { min-height: 2.4rem; border: 2px dashed #94a3b8; border-radius: 6px; padding: 0.3rem; display: flex; align-items: center; }
+.slot.over { border-color: #1d4ed8; background: #eff6ff; }
+.slot.right { border-style: solid; border-color: #15803d; background: #dcfce7; }
+.slot.wrong { border-style: solid; border-color: #b91c1c; background: #fee2e2; }
+.slot .chip { width: 100%; text-align: center; }
+.actions { display: flex; gap: 0.6rem; margin: 1rem 0; flex-wrap: wrap; align-items: center; }
+button.act { padding: 0.6rem 1.1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
+button.act.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.score { font-weight: 700; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Drag and Drop 37-48</h1>
+<p class="intro">Patient Assessment – Medical. Put steps 37 to 48 in order. Drag a chip into place, or tap a chip and then tap a place. Tap a placed chip to send it back to the bank.</p>
+<div class="actions">
+<button class="act primary" id="check">Check</button>
+<button class="act" id="reset">Reset and shuffle</button>
+<span class="score" id="score"></span>
+</div>
+<div class="bank" id="bank" aria-label="Bank"></div>
+<table>
+<thead><tr><th>#</th><th>Step</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p><a class="back" href="quiz.html#page2">Back to Page 2</a></p>
+</main>
+<script>
+"use strict";
+var STEPS = ["Reproductive", "Pulmonary", "Musculoskeletal", "GI/GU", "Psychological/Social", "Blood pressure", "Pulse", "Respiratory rate and quality", "States field impression of patient", "Interventions (verbalizes proper interventions/treatment)", "Demonstrates how and when to reassess the patient to determine changes in condition", "Provides accurate verbal report to arriving EMS unit"];
+var bank = document.getElementById('bank');
+var rowsEl = document.getElementById('rows');
+var scoreEl = document.getElementById('score');
+var selected = null;
+
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+function makeChip(idx, text){
+  var c = document.createElement('span');
+  c.className = 'chip';
+  c.textContent = text;
+  c.draggable = true;
+  c.dataset.idx = idx;
+  c.addEventListener('dragstart', function(e){ e.dataTransfer.setData('text/plain', String(idx)); });
+  c.addEventListener('click', function(){
+    if (c.parentElement && c.parentElement.classList.contains('slot')) { returnChip(c); clearMarks(); return; }
+    if (selected === c) { c.classList.remove('selected'); selected = null; return; }
+    if (selected) selected.classList.remove('selected');
+    selected = c; c.classList.add('selected');
+  });
+  return c;
+}
+function returnChip(c){ bank.appendChild(c); c.classList.remove('placed','selected'); if (selected===c) selected=null; }
+function placeChip(slot, chip){
+  var existing = slot.querySelector('.chip');
+  if (existing) returnChip(existing);
+  slot.appendChild(chip);
+  chip.classList.add('placed'); chip.classList.remove('selected');
+  if (selected===chip) selected = null;
+}
+function clearMarks(){
+  document.querySelectorAll('.slot').forEach(function(s){ s.classList.remove('right','wrong'); });
+  scoreEl.textContent = '';
+}
+function makeSlot(key){
+  var slot = document.createElement('div');
+  slot.className = 'slot'; slot.dataset.key = key;
+  slot.addEventListener('dragover', function(e){ e.preventDefault(); slot.classList.add('over'); });
+  slot.addEventListener('dragleave', function(){ slot.classList.remove('over'); });
+  slot.addEventListener('drop', function(e){
+    e.preventDefault(); slot.classList.remove('over');
+    var idx = e.dataTransfer.getData('text/plain');
+    if (idx === '') return;
+    var chip = document.querySelector('.chip[data-idx="'+idx+'"]');
+    if (chip) { placeChip(slot, chip); clearMarks(); }
+  });
+  slot.addEventListener('click', function(){
+    if (selected) { placeChip(slot, selected); clearMarks(); }
+  });
+  return slot;
+}
+function build(){
+  bank.innerHTML = ''; rowsEl.innerHTML = ''; selected = null; scoreEl.textContent = '';
+  var chips = [];
+  STEPS.forEach(function(st, i){ chips.push(makeChip(i, st)); });
+  shuffle(chips).forEach(function(c){ bank.appendChild(c); });
+  STEPS.forEach(function(st, i){
+    var tr = document.createElement('tr');
+    var tdNum = document.createElement('td'); tdNum.className='num'; tdNum.textContent = 37+i;
+    var tdStep = document.createElement('td'); tdStep.appendChild(makeSlot(i));
+    tr.appendChild(tdNum); tr.appendChild(tdStep);
+    rowsEl.appendChild(tr);
+  });
+}
+document.getElementById('check').addEventListener('click', function(){
+  var right = 0;
+  document.querySelectorAll('.slot').forEach(function(slot){
+    var chip = slot.querySelector('.chip');
+    var ok = false;
+    if (chip) {
+      var cpos = Number(chip.dataset.idx) + 1, spos = Number(slot.dataset.key) + 1;
+      ok = (cpos === spos);
+    }
+    slot.classList.toggle('right', !!ok);
+    slot.classList.toggle('wrong', !ok);
+    if (ok) right++;
+  });
+  scoreEl.textContent = 'Steps: ' + right + ' / ' + STEPS.length;
+});
+document.getElementById('reset').addEventListener('click', build);
+build();
+</script>
+</body>
+</html>
