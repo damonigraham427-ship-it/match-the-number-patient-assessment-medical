@@ -6,9 +6,12 @@
 <title>Exam 1-12 — Patient Assessment – Medical</title>
 <style>
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-main { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+main { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
 h1 { font-size: 1.4rem; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
+.ptabs { display: flex; gap: 0.35rem; margin: 0 0 0.75rem; }
+.ptab { font-size: 0.6rem; padding: 0.25rem 0.55rem; border: 1.5px solid #1e3a8a; border-radius: 6px; background: #fff; color: #1e3a8a; font-weight: 700; cursor: pointer; }
+.ptab[aria-selected="true"] { background: #1e3a8a; color: #fff; }
 .q { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem 1.1rem; margin: 0.9rem 0; }
 .q p.stem { font-weight: 700; margin: 0 0 0.4rem; }
 .opt { display: block; width: 100%; text-align: left; padding: 0.65rem 0.9rem; margin: 0.45rem 0; border: 2px solid #94a3b8; border-radius: 8px; background: #fff; color: #0f172a; font-size: 1rem; cursor: pointer; }
@@ -21,15 +24,60 @@ h2 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
 .bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
 .bar button, .bar a { padding: 0.6rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
 #score { font-weight: 700; margin: 0.75rem 0; }
+p.intro { color: #475569; margin: 0.25rem 0 1rem; }
+a.back { color: #1d4ed8; }
+.bank { display: flex; flex-wrap: wrap; gap: 0.45rem; background: #fff; border: 2px solid #111827; border-radius: 8px; padding: 0.8rem; margin-bottom: 1.25rem; min-height: 3rem; }
+.chip { padding: 0.45rem 0.7rem; border: 2px solid #64748b; border-radius: 999px; background: #eef2ff; font-weight: 600; cursor: grab; user-select: none; touch-action: none; }
+.chip.selected { border-color: #1d4ed8; background: #bfdbfe; color: #0f172a; }
+.chip.placed { cursor: pointer; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #cbd5e1; padding: 0.4rem; }
+th { text-align: left; background: #f1f5f9; }
+td.num { width: 2rem; text-align: center; font-weight: 700; color: #475569; }
+.slot { min-height: 2.4rem; border: 2px dashed #94a3b8; border-radius: 6px; padding: 0.3rem; display: flex; align-items: center; }
+.slot.over { border-color: #1d4ed8; background: #eff6ff; }
+.slot.right { border-style: solid; border-color: #15803d; background: #dcfce7; }
+.slot.wrong { border-style: solid; border-color: #b91c1c; background: #fee2e2; }
+.slot .chip { width: 100%; text-align: center; }
+.actions { display: flex; gap: 0.6rem; margin: 1rem 0; flex-wrap: wrap; align-items: center; }
+button.act { padding: 0.6rem 1.1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
+button.act.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.dscore { font-weight: 700; font-size: 1.05rem; }
 </style>
 </head>
 <body>
 <main>
+<div class="ptabs" role="tablist" aria-label="Pages"><button class="ptab" id="ptab1" role="tab" aria-selected="true" onclick="showPage(1)">Page 1</button><button class="ptab" id="ptab2" role="tab" aria-selected="false" onclick="showPage(2)">Page 2</button></div>
+<div id="page1">
 <h1>Exam 1-12</h1>
 <div id="quiz"></div>
+</div>
+<div id="page2" style="display:none">
+<h1>Drag and Drop 1-12</h1>
+<p class="intro">Patient Assessment – Medical. Put steps 1 to 12 in order. Drag a chip into place, or tap a chip and then tap a place. Tap a placed chip to send it back to the bank.</p>
+<div class="actions">
+<button class="act primary" id="dcheck">Check</button>
+<button class="act" id="dreset">Reset and shuffle</button>
+<span class="dscore" id="dscore"></span>
+</div>
+<div class="bank" id="dbank" aria-label="Bank"></div>
+<table>
+<thead><tr><th>#</th><th>Step</th></tr></thead>
+<tbody id="drows"></tbody>
+</table>
+<p><a class="back" href="quiz.html#page2">Back to Page 2</a></p>
+</div>
 </main>
 <script id="test-data" type="application/json">[{"prompt": "Which of these is number 1?", "options": ["Determines the mechanism of injury/nature of illness", "Requests additional EMS assistance if necessary", "Determines the scene/situation is safe", "Takes or verbalizes appropriate PPE precautions"], "answer": 3}, {"prompt": "Which of these is number 2?", "options": ["Determines the scene/situation is safe", "Verbalizes the general impression of the patient", "Determines responsiveness/level of consciousness (AVPU)", "Assessment"], "answer": 0}, {"prompt": "Which of these is number 3?", "options": ["Determines the mechanism of injury/nature of illness", "Requests additional EMS assistance if necessary", "Takes or verbalizes appropriate PPE precautions", "Determines chief complaint/apparent life-threats"], "answer": 0}, {"prompt": "Which of these is number 4?", "options": ["Determines the number of patients", "Determines the mechanism of injury/nature of illness", "Determines responsiveness/level of consciousness (AVPU)", "Assures adequate ventilation"], "answer": 0}, {"prompt": "Which of these is number 5?", "options": ["Assesses airway and breathing", "Determines the scene/situation is safe", "Assessment", "Requests additional EMS assistance if necessary"], "answer": 3}, {"prompt": "Which of these is number 6?", "options": ["Determines the mechanism of injury/nature of illness", "Determines responsiveness/level of consciousness (AVPU)", "Considers stabilization of the spine", "Verbalizes the general impression of the patient"], "answer": 2}, {"prompt": "Which of these is number 7?", "options": ["Assessment", "Determines the number of patients", "Takes or verbalizes appropriate PPE precautions", "Verbalizes the general impression of the patient"], "answer": 3}, {"prompt": "Which of these is number 8?", "options": ["Determines the mechanism of injury/nature of illness", "Assesses airway and breathing", "Determines the number of patients", "Determines responsiveness/level of consciousness (AVPU)"], "answer": 3}, {"prompt": "Which of these is number 9?", "options": ["Verbalizes the general impression of the patient", "Determines chief complaint/apparent life-threats", "Takes or verbalizes appropriate PPE precautions", "Considers stabilization of the spine"], "answer": 1}, {"prompt": "Which of these is number 10?", "options": ["Takes or verbalizes appropriate PPE precautions", "Determines the number of patients", "Assesses airway and breathing", "Determines chief complaint/apparent life-threats"], "answer": 2}, {"prompt": "Which of these is number 11?", "options": ["Takes or verbalizes appropriate PPE precautions", "Assessment", "Assures adequate ventilation", "Determines responsiveness/level of consciousness (AVPU)"], "answer": 1}, {"prompt": "Which of these is number 12?", "options": ["Assures adequate ventilation", "Determines the mechanism of injury/nature of illness", "Determines the scene/situation is safe", "Determines responsiveness/level of consciousness (AVPU)"], "answer": 0}]</script>
 <script>
+"use strict";
+function showPage(n) {
+  document.getElementById('page1').style.display = n === 1 ? '' : 'none';
+  document.getElementById('page2').style.display = n === 2 ? '' : 'none';
+  document.getElementById('ptab1').setAttribute('aria-selected', n === 1 ? 'true' : 'false');
+  document.getElementById('ptab2').setAttribute('aria-selected', n === 2 ? 'true' : 'false');
+}
+/* ---- Page 1: MCQ exam ---- */
 const TEST = JSON.parse(document.getElementById('test-data').textContent);
 const TITLE = 'Exam 1-12';
 let state = [], pos = 0, done = false;
@@ -79,6 +127,88 @@ function next() { if (pos < state.length - 1) { pos++; render(); } }
 function prev() { if (pos > 0) { pos--; render(); } }
 function finish() { done = true; render(); }
 start();
+/* ---- Page 2: drag and drop ---- */
+var DSTEPS = ["Takes or verbalizes appropriate PPE precautions", "Determines the scene/situation is safe", "Determines the mechanism of injury/nature of illness", "Determines the number of patients", "Requests additional EMS assistance if necessary", "Considers stabilization of the spine", "Verbalizes the general impression of the patient", "Determines responsiveness/level of consciousness (AVPU)", "Determines chief complaint/apparent life-threats", "Assesses airway and breathing", "Assessment", "Assures adequate ventilation"];
+var STARTPOS = 1;
+var dbank = document.getElementById('dbank');
+var drowsEl = document.getElementById('drows');
+var dscoreEl = document.getElementById('dscore');
+var dselected = null;
+function dshuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function makeChip(idx, text){
+  var c = document.createElement('span');
+  c.className = 'chip';
+  c.textContent = text;
+  c.draggable = true;
+  c.dataset.idx = idx;
+  c.addEventListener('dragstart', function(e){ e.dataTransfer.setData('text/plain', String(idx)); });
+  c.addEventListener('click', function(){
+    if (c.parentElement && c.parentElement.classList.contains('slot')) { returnChip(c); clearMarks(); return; }
+    if (dselected === c) { c.classList.remove('selected'); dselected = null; return; }
+    if (dselected) dselected.classList.remove('selected');
+    dselected = c; c.classList.add('selected');
+  });
+  return c;
+}
+function returnChip(c){ dbank.appendChild(c); c.classList.remove('placed','selected'); if (dselected===c) dselected=null; }
+function placeChip(slot, chip){
+  var existing = slot.querySelector('.chip');
+  if (existing) returnChip(existing);
+  slot.appendChild(chip);
+  chip.classList.add('placed'); chip.classList.remove('selected');
+  if (dselected===chip) dselected = null;
+}
+function clearMarks(){
+  document.querySelectorAll('.slot').forEach(function(s){ s.classList.remove('right','wrong'); });
+  dscoreEl.textContent = '';
+}
+function makeSlot(key){
+  var slot = document.createElement('div');
+  slot.className = 'slot'; slot.dataset.key = key;
+  slot.addEventListener('dragover', function(e){ e.preventDefault(); slot.classList.add('over'); });
+  slot.addEventListener('dragleave', function(){ slot.classList.remove('over'); });
+  slot.addEventListener('drop', function(e){
+    e.preventDefault(); slot.classList.remove('over');
+    var idx = e.dataTransfer.getData('text/plain');
+    if (idx === '') return;
+    var chip = document.querySelector('.chip[data-idx="'+idx+'"]');
+    if (chip) { placeChip(slot, chip); clearMarks(); }
+  });
+  slot.addEventListener('click', function(){
+    if (dselected) { placeChip(slot, dselected); clearMarks(); }
+  });
+  return slot;
+}
+function dbuild(){
+  dbank.innerHTML = ''; drowsEl.innerHTML = ''; dselected = null; dscoreEl.textContent = '';
+  var chips = [];
+  DSTEPS.forEach(function(st, i){ chips.push(makeChip(i, st)); });
+  dshuffle(chips).forEach(function(c){ dbank.appendChild(c); });
+  DSTEPS.forEach(function(st, i){
+    var tr = document.createElement('tr');
+    var tdNum = document.createElement('td'); tdNum.className='num'; tdNum.textContent = STARTPOS+i;
+    var tdStep = document.createElement('td'); tdStep.appendChild(makeSlot(i));
+    tr.appendChild(tdNum); tr.appendChild(tdStep);
+    drowsEl.appendChild(tr);
+  });
+}
+document.getElementById('dcheck').addEventListener('click', function(){
+  var right = 0;
+  document.querySelectorAll('.slot').forEach(function(slot){
+    var chip = slot.querySelector('.chip');
+    var ok = false;
+    if (chip) {
+      var cpos = Number(chip.dataset.idx) + 1, spos = Number(slot.dataset.key) + 1;
+      ok = (cpos === spos);
+    }
+    slot.classList.toggle('right', !!ok);
+    slot.classList.toggle('wrong', !ok);
+    if (ok) right++;
+  });
+  dscoreEl.textContent = 'Steps: ' + right + ' / ' + DSTEPS.length;
+});
+document.getElementById('dreset').addEventListener('click', dbuild);
+dbuild();
 </script>
 </body>
 </html>
