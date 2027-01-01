@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Key 2 — Patient Assessment – Medical</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+h1 { font-size: 1.4rem; margin: 0.5rem 0 1rem; }
+textarea { display: block; width: 100%; box-sizing: border-box; min-height: 55vh; padding: 0.9rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; font-size: 1rem; line-height: 1.5; }
+.note { color: #475569; font-size: 0.9rem; margin: 0.6rem 0 0; }
+.bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
+.bar a { padding: 0.6rem 1rem; border: 2px solid #111827; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Answer Key 2</h1>
+<textarea id="key" placeholder="Type the answer key here."></textarea>
+<p class="note">Saves on this device as you type.</p>
+<div class="bar"><a href="quiz.html#page2">Back to Page 2</a></div>
+</main>
+<script>
+var ta = document.getElementById('key');
+try { ta.value = localStorage.getItem('mtn-answer-key-2') || ''; } catch (e) {}
+ta.addEventListener('input', function () {
+  try { localStorage.setItem('mtn-answer-key-2', ta.value); } catch (e) {}
+});
+</script>
+</body>
+</html>
